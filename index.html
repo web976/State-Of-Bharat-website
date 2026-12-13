@@ -13,22 +13,31 @@ h1,h2,h3{font-family:Georgia,'Trebuchet MS',serif;letter-spacing:.5px}
 a{color:inherit;text-decoration:none}
 
 /* ============ LOADER ============ */
-#loader{position:fixed;inset:0;z-index:999;overflow:hidden;background:#05060a;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+#loader{position:fixed;inset:0;z-index:999;overflow:hidden;background:#05060a;transition:opacity .9s ease,visibility .9s}
 #loader.hide{opacity:0;visibility:hidden}
 .ld-img{position:absolute;inset:0;background:url('studio-of-bharat-banner.png') center/cover no-repeat;clip-path:inset(0 0 100% 0);filter:blur(16px) brightness(.5);transform:scale(1.15);animation:imgReveal 2s cubic-bezier(.7,0,.2,1) .2s forwards,imgZoom 6s cubic-bezier(.2,.6,.2,1) .2s forwards}
 @keyframes imgReveal{to{clip-path:inset(0 0 0 0);filter:blur(0) brightness(1)}}
 @keyframes imgZoom{to{transform:scale(1)}}
 .ld-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 22px var(--gold);opacity:0;animation:scan 2s cubic-bezier(.7,0,.2,1) .2s forwards}
 @keyframes scan{0%{top:100%;opacity:1}85%{opacity:1}100%{top:0;opacity:0}}
-.ld-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.15) 0%,rgba(5,6,10,.45) 55%,rgba(5,6,10,.95) 100%)}
-.ld-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(245,185,66,.18),transparent 60%);opacity:0;animation:glowIn 1.6s ease 1.8s forwards}
+.ld-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.25) 0%,rgba(5,6,10,.5) 55%,rgba(5,6,10,.97) 100%)}
+.ld-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(245,185,66,.18),transparent 60%);opacity:0;animation:glowIn 1.6s ease 1.8s forwards}
 @keyframes glowIn{to{opacity:1}}
-.ld-content{position:absolute;left:0;right:0;bottom:11vh;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.6s forwards}
+
+/* Big text: rises from bottom to center */
+.ld-big{position:absolute;left:0;right:0;top:0;bottom:22vh;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 3vw;overflow:hidden}
+.ld-big .l1,.ld-big .l2{font-family:Georgia,'Trebuchet MS',serif;font-weight:800;font-size:clamp(52px,14vw,200px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;opacity:0;transform:translateY(60vh)}
+.ld-big .l1{color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.7);animation:riseUp 1.3s cubic-bezier(.16,.84,.24,1) .4s forwards}
+.ld-big .l2{background:linear-gradient(90deg,var(--saffron),var(--gold),#fff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6));animation:riseUp 1.3s cubic-bezier(.16,.84,.24,1) .65s forwards}
+@keyframes riseUp{from{opacity:0;transform:translateY(60vh)}to{opacity:1;transform:none}}
+
+/* Bottom: progress bar and tagline, kept below the big text */
+.ld-content{position:absolute;left:0;right:0;bottom:6vh;z-index:3;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.6s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.bar{width:280px;max-width:70vw;height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold),#fff);box-shadow:0 0 12px rgba(245,185,66,.6);animation:load 2.2s ease 1.8s forwards}
+.bar{width:min(420px,72vw);height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold),#fff);box-shadow:0 0 14px rgba(245,185,66,.6);animation:load 2.2s ease 1.8s forwards}
 @keyframes load{to{width:100%}}
-.pw{color:#d6dbea;letter-spacing:4px;font-size:12px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.pw{color:#e3e7f2;letter-spacing:4px;font-size:15px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .pw b{color:var(--gold);font-weight:600}
 
 /* ============ KEYFRAMES ============ */
@@ -68,6 +77,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 input[type=checkbox]{width:auto;margin:0}
 input[type=date]{color-scheme:dark;cursor:pointer}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(1) saturate(4) hue-rotate(5deg);cursor:pointer;opacity:.9}
+input[type=file]{padding:9px;font-size:13px}
 label{font-size:13px;color:var(--muted)}
 
 /* ============ SECTIONS ============ */
@@ -97,6 +107,15 @@ section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:120px
 .live{animation:pulse 2s infinite}
 footer{position:relative;z-index:1;text-align:center;padding:40px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer b{color:var(--gold);font-weight:600}
+
+/* ============ TEAM ============ */
+.role-title{color:var(--gold);margin:34px 0 18px;font-size:20px;letter-spacing:3px;text-transform:uppercase}
+.role-title:first-child{margin-top:0}
+.team-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.team-card{text-align:center}
+.tm-photo{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:var(--panel2);color:var(--gold);font-size:30px;font-weight:700;box-shadow:0 0 24px rgba(245,185,66,.15)}
+.tm-photo img{width:100%;height:100%;object-fit:cover}
+.tm-photo.sm{width:72px;height:72px;margin:0;font-size:24px}
 
 /* ============ OVERLAYS ============ */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -136,9 +155,13 @@ th{color:var(--gold);font-weight:600}
   <div class="ld-scan"></div>
   <div class="ld-shade"></div>
   <div class="ld-glow"></div>
+  <div class="ld-big">
+    <div class="l1">Studio</div>
+    <div class="l2">of Bharat</div>
+  </div>
   <div class="ld-content">
     <div class="bar"><i></i></div>
-    <div class="pw">Powered by <b>State of Bharat</b></div>
+    <div class="pw">Powered by <b>Studio of Bharat</b></div>
   </div>
 </div>
 
@@ -167,7 +190,7 @@ th{color:var(--gold);font-weight:600}
   <div class="hero-top">
     <img class="hero-logo" src="studio-of-bharat-banner.png" alt="Studio of Bharat" onerror="this.style.display='none'">
     <div>
-      <div class="eyebrow">Indian Rail Gaming</div>
+      <div class="eyebrow">Studio of Bharat</div>
       <h1>STUDIO OF <span>BHARAT</span></h1>
       <p class="tag" id="tagline"></p>
       <div class="row">
@@ -181,11 +204,11 @@ th{color:var(--gold);font-weight:600}
 <section id="about" class="reveal">
   <div class="eyebrow">Who we are</div>
   <h2 class="sec-title">About Us</h2>
-  <p class="sec-sub">A team of builders, artists, and storytellers creating immersive Roblox experiences rooted in India's railway culture.</p>
+  <p class="sec-sub">A team of builders, artists, and storytellers creating immersive Roblox experiences rooted in the culture of Studio of Bharat.</p>
   <div class="grid">
-    <div class="card"><h3>Our Mission</h3><p class="muted">Make the most authentic railway simulations on Roblox, from signals to station announcements.</p></div>
-    <div class="card"><h3>Our Craft</h3><p class="muted">Scripting, 3D modeling, sound design, and level building, all done in-house.</p></div>
-    <div class="card"><h3>Our Values</h3><p class="muted">Accuracy, teamwork, and respect for the people who build with us.</p></div>
+    <div class="card"><h3>Our Mission</h3><p class="muted">Create memorable, high-quality experiences on Roblox that celebrate Bharat.</p></div>
+    <div class="card"><h3>Our Craft</h3><p class="muted">Scripting, 3D modeling, sound design, and world building, all done in-house.</p></div>
+    <div class="card"><h3>Our Values</h3><p class="muted">Quality, teamwork, and respect for the people who build with us.</p></div>
   </div>
 </section>
 
@@ -194,10 +217,10 @@ th{color:var(--gold);font-weight:600}
   <h2 class="sec-title">Departments</h2>
   <p class="sec-sub">Every project flows through these teams.</p>
   <div class="grid">
-    <div class="card"><h3>Engineering</h3><p class="muted">Luau scripting, systems, signaling, and performance.</p></div>
-    <div class="card"><h3>Art &amp; Modeling</h3><p class="muted">Blender models, textures, and rolling stock.</p></div>
+    <div class="card"><h3>Engineering</h3><p class="muted">Luau scripting, game systems, and performance.</p></div>
+    <div class="card"><h3>Art &amp; Modeling</h3><p class="muted">3D models, textures, and environments.</p></div>
     <div class="card"><h3>Design</h3><p class="muted">UI/UX, GUIs, and the look of every game and website.</p></div>
-    <div class="card"><h3>Audio</h3><p class="muted">Announcements, horns, ambience, and sound mixing.</p></div>
+    <div class="card"><h3>Audio</h3><p class="muted">Sound effects, music, ambience, and sound mixing.</p></div>
     <div class="card"><h3>Community</h3><p class="muted">Events, support, moderation, and player feedback.</p></div>
   </div>
 </section>
@@ -212,12 +235,8 @@ th{color:var(--gold);font-weight:600}
 <section id="team" class="reveal">
   <div class="eyebrow">People</div>
   <h2 class="sec-title">Meet the Team</h2>
-  <p class="sec-sub">Replace these placeholders with your real team.</p>
-  <div class="grid">
-    <div class="card"><h3>Founder</h3><p class="muted">Creative Director</p></div>
-    <div class="card"><h3>Lead Dev</h3><p class="muted">Engineering Lead</p></div>
-    <div class="card"><h3>Art Lead</h3><p class="muted">Modeling &amp; Textures</p></div>
-  </div>
+  <p class="sec-sub">Our leadership and team members.</p>
+  <div id="teamList"></div>
 </section>
 
 <section id="games" class="reveal">
@@ -241,7 +260,7 @@ th{color:var(--gold);font-weight:600}
 </section>
 </main>
 
-<footer>© <span id="yr"></span> Studio of Bharat. All rights reserved.<br>Powered by <b>State of Bharat</b></footer>
+<footer>© <span id="yr"></span> Studio of Bharat. All rights reserved.<br>Powered by <b>Studio of Bharat</b></footer>
 
 <!-- MEMBER AUTH -->
 <div class="overlay" id="authOv" onclick="if(event.target===this)closeOv('authOv')">
@@ -295,6 +314,8 @@ const CFG = {
 const KEY = "sob_final_v3";
 const DEFAULTS = () => ({
   users: [], session: null, apps: [], loa: [], reports: [], attendance: [], staff: [],
+  roles: ["Chairman", "VC", "Governor"],
+  team: [],
   questions: [
     {id: 1, text: "Why do you want to join Studio of Bharat?", req: true},
     {id: 2, text: "Which department interests you most?", req: true},
@@ -303,16 +324,18 @@ const DEFAULTS = () => ({
   ],
   vacancies: [
     {id: 1, title: "Roblox Scripter", dept: "Engineering", desc: "Luau, systems design, clean code.", open: true},
-    {id: 2, title: "3D Modeler", dept: "Art & Modeling", desc: "Blender, props and rolling stock.", open: true}
+    {id: 2, title: "3D Modeler", dept: "Art & Modeling", desc: "Blender, props and environments.", open: true}
   ],
   announcements: [{id: 1, title: "Studio of Bharat is live", body: "Welcome to the new members portal.", date: new Date().toDateString()}],
-  content: {tagline: "Crafting the future of Indian rail gaming."}
+  content: {tagline: "Crafting the future of Studio of Bharat."}
 });
 let db = JSON.parse(localStorage.getItem(KEY) || "null") || DEFAULTS();
 (function migrate(){
   const d = DEFAULTS();
   for (const k in d) if (db[k] === undefined) db[k] = d[k];
-  // Older records get a username key so they match the staff login
+  if (/indian rail|gaming|state of bharat/i.test(db.content.tagline || "")) db.content.tagline = d.content.tagline;
+  db.announcements.forEach(a => { if (/state of bharat/i.test(a.title)) a.title = "Studio of Bharat is live"; });
+  db.vacancies.forEach(v => { if (/rolling stock|gaming/i.test(v.desc || "")) v.desc = "Blender, props and environments."; });
   [db.attendance, db.loa, db.reports].forEach(arr => arr.forEach(r => {
     if (!r.key) r.key = staffKey(r.name);
   }));
@@ -324,7 +347,7 @@ const $ = s => document.querySelector(s);
 const me = () => db.users.find(u => u.id === db.session);
 const fullyVerified = u => u && u.discord && u.verified;
 
-/* Username key: case-insensitive, spaces trimmed, so "Rahul" and " rahul " match */
+/* Username key: case-insensitive, spaces trimmed */
 function staffKey(n){ return String(n || "").trim().toLowerCase(); }
 function currentStaffName(){ return sessionStorage.getItem("staffName") || ""; }
 function currentStaffKey(){ return staffKey(currentStaffName()); }
@@ -363,8 +386,23 @@ function renderPublic(){
     <span class="pill">${esc(v.dept)}</span>
     <h3 style="margin-top:12px">${esc(v.title)}</h3>
     <p class="muted">${esc(v.desc)}</p></div>`).join("") || `<div class="empty">No vacancies right now.</div>`;
+  renderTeamPublic();
   $("#btnAuth").textContent = me() ? "Dashboard" : "Log in";
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("show"));
+}
+function renderTeamPublic(){
+  const html = db.roles.map(role => {
+    const people = db.team.filter(m => m.role === role);
+    if(!people.length) return "";
+    return `<h3 class="role-title">${esc(role)}</h3>
+      <div class="grid team-grid">${people.map(m => `
+        <div class="card team-card">
+          <div class="tm-photo">${m.img ? `<img src="${m.img}" alt="${esc(m.name)}">` : esc((m.name||"?")[0].toUpperCase())}</div>
+          <h3>${esc(m.name)}</h3>
+          <p class="muted">${esc(role)}</p>
+        </div>`).join("")}</div>`;
+  }).join("");
+  $("#teamList").innerHTML = html || `<div class="empty">Team will be announced soon.</div>`;
 }
 
 /* ============ MEMBER AUTH ============ */
@@ -645,9 +683,110 @@ function submitReport(){
 }
 
 /* ============ ADMIN PANEL ============ */
+let newMemberPhoto = "";
+const tmpPhoto = {};
+
+function readImage(file, cb){
+  if(!file) return cb("");
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const s = 300, c = document.createElement("canvas");
+      c.width = s; c.height = s;
+      const x = c.getContext("2d");
+      const m = Math.min(img.width, img.height);
+      x.drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, s, s);
+      cb(c.toDataURL("image/jpeg", .85));
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+function roleOptions(sel){
+  return db.roles.map(r=>`<option ${r===sel?"selected":""}>${esc(r)}</option>`).join("");
+}
+function renderTeamAdmin(){
+  const roles = db.roles.map((r,i)=>`
+    <div class="row-flex" style="justify-content:space-between;margin-bottom:8px">
+      <span class="pill">${i+1}. ${esc(r)}</span>
+      <button class="btn sm red" onclick="removeRole(${i})">Remove</button>
+    </div>`).join("");
+  const members = db.team.map(m=>`
+    <div class="panel loa-row">
+      <div class="row-flex" style="gap:16px">
+        <div class="tm-photo sm">${m.img?`<img src="${m.img}" alt="">`:esc((m.name||"?")[0].toUpperCase())}</div>
+        <div style="min-width:220px;flex:1">
+          <label>Name</label><input id="en_${m.id}" value="${esc(m.name)}">
+          <label>Role</label><select id="er_${m.id}">${roleOptions(m.role)}</select>
+          <label>Change photo</label><input type="file" accept="image/*" onchange="pickEditPhoto('${m.id}',this)">
+        </div>
+      </div>
+      <div class="row-flex">
+        <button class="btn sm solid" onclick="saveMember('${m.id}')">Save</button>
+        <button class="btn sm red" onclick="removeMember('${m.id}')">Remove</button>
+      </div>
+    </div>`).join("");
+  return `
+    <div class="panel"><h3 style="color:var(--gold)">Team roles</h3>
+      <p class="muted" style="margin-bottom:12px">Roles appear on the website in this order.</p>
+      ${roles || `<div class="empty">No roles yet.</div>`}
+      <div class="row-flex" style="margin-top:12px">
+        <input id="newRole" placeholder="New role name, e.g. Director" style="margin:0;flex:1;min-width:200px">
+        <button class="btn solid sm" onclick="addRole()">Add role</button>
+      </div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold)">Add team member</h3>
+      <label>Name</label><input id="tmName" placeholder="Full name">
+      <label>Role</label><select id="tmRole">${roleOptions()}</select>
+      <label>Photo</label><input type="file" accept="image/*" onchange="pickNewPhoto(this)">
+      <button class="btn solid sm" onclick="addMember()">Add to team</button>
+    </div>
+    <h3 style="color:var(--gold);margin:10px 0 14px">Current team</h3>
+    ${members || `<div class="empty">No team members yet.</div>`}`;
+}
+function addRole(){
+  const r=$("#newRole").value.trim();
+  if(r.length<2) return toast("Enter a role name");
+  if(db.roles.some(x=>x.toLowerCase()===r.toLowerCase())) return toast("That role already exists");
+  db.roles.push(r); save(); renderPublic(); toast("Role added"); renderApp();
+}
+function removeRole(i){
+  const role=db.roles[i];
+  if(db.team.some(m=>m.role===role)) return toast("Move or remove members with this role first");
+  db.roles.splice(i,1); save(); renderPublic(); toast("Role removed"); renderApp();
+}
+function pickNewPhoto(input){
+  readImage(input.files[0], d=>{ newMemberPhoto=d; toast("Photo ready"); });
+}
+function addMember(){
+  const name=$("#tmName").value.trim(), role=$("#tmRole").value;
+  if(name.length<2) return toast("Enter the member's name");
+  if(!role) return toast("Add a role first");
+  db.team.push({id:uid(), name, role, img:newMemberPhoto});
+  newMemberPhoto="";
+  save(); renderPublic(); toast("Team member added"); renderApp();
+}
+function pickEditPhoto(id,input){
+  readImage(input.files[0], d=>{ tmpPhoto[id]=d; toast("New photo ready, click Save"); });
+}
+function saveMember(id){
+  const m=db.team.find(x=>x.id===id); if(!m) return;
+  const name=$("#en_"+id).value.trim();
+  if(name.length<2) return toast("Enter a name");
+  m.name=name;
+  m.role=$("#er_"+id).value;
+  if(tmpPhoto[id]){ m.img=tmpPhoto[id]; delete tmpPhoto[id]; }
+  save(); renderPublic(); toast("Member updated"); renderApp();
+}
+function removeMember(id){
+  db.team=db.team.filter(m=>m.id!==id); delete tmpPhoto[id];
+  save(); renderPublic(); toast("Member removed"); renderApp();
+}
+
 function renderAdmin(){
   $("#appTitle").textContent = "Admin Panel";
-  const tabs=["Users","Applications","Questions","Vacancies","Attendance","LOA","Reports","Announcements","Site Content"];
+  const tabs=["Users","Team","Applications","Questions","Vacancies","Attendance","LOA","Reports","Announcements","Site Content"];
   if(!tabs.includes(aTab)) aTab="Users";
   let b="";
   if(aTab==="Users") b = `<div class="panel"><table><tr><th>Name</th><th>Discord</th><th>Roblox</th><th>Role</th></tr>
@@ -655,6 +794,7 @@ function renderAdmin(){
     <td><span class="pill ${x.verified?"ok":"no"}">${x.verified?"Verified":"No"}</span></td>
     <td><select style="width:auto;margin:0" onchange="setRole('${x.id}',this.value)">
       ${["member","staff"].map(r=>`<option ${x.role===r?"selected":""}>${r}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No users yet.</td></tr>`}</table></div>`;
+  if(aTab==="Team") b = renderTeamAdmin();
   if(aTab==="Applications") b = db.apps.map(a=>{
     const x=db.users.find(y=>y.id===a.userId)||{};
     return `<div class="panel">
