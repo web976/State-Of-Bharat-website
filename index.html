@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio of Bharat</title>
+<style>
+:root{--bg:#05060a;--panel:#0d1019;--panel2:#121726;--line:#1d2435;--text:#e9ecf5;--muted:#8a93ad;--gold:#f5b942;--saffron:#ff9933;--green:#22c55e;--red:#ef4444;--blue:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,'Trebuchet MS',serif;letter-spacing:.5px}
+a{color:inherit;text-decoration:none}
+
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;z-index:999;overflow:hidden;background:#05060a;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+#loader.hide{opacity:0;visibility:hidden}
+.ld-img{position:absolute;inset:0;background:url('studio-of-bharat-banner.png') center/cover no-repeat;clip-path:inset(0 0 100% 0);filter:blur(16px) brightness(.5);transform:scale(1.15);animation:imgReveal 2s cubic-bezier(.7,0,.2,1) .2s forwards,imgZoom 6s cubic-bezier(.2,.6,.2,1) .2s forwards}
+@keyframes imgReveal{to{clip-path:inset(0 0 0 0);filter:blur(0) brightness(1)}}
+@keyframes imgZoom{to{transform:scale(1)}}
+.ld-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 22px var(--gold);opacity:0;animation:scan 2s cubic-bezier(.7,0,.2,1) .2s forwards}
+@keyframes scan{0%{top:100%;opacity:1}85%{opacity:1}100%{top:0;opacity:0}}
+.ld-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.15) 0%,rgba(5,6,10,.45) 55%,rgba(5,6,10,.95) 100%)}
+.ld-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(245,185,66,.18),transparent 60%);opacity:0;animation:glowIn 1.6s ease 1.8s forwards}
+@keyframes glowIn{to{opacity:1}}
+.ld-content{position:absolute;left:0;right:0;bottom:11vh;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 1.6s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.bar{width:280px;max-width:70vw;height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold),#fff);box-shadow:0 0 12px rgba(245,185,66,.6);animation:load 2.2s ease 1.8s forwards}
+@keyframes load{to{width:100%}}
+.pw{color:#d6dbea;letter-spacing:4px;font-size:12px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.pw b{color:var(--gold);font-weight:600}
+
+/* ============ KEYFRAMES ============ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes logoIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+
+/* ============ BACKGROUND ============ */
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(245,185,66,.14),transparent 70%);pointer-events:none;transform:translate(-50%,-50%);z-index:0}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 4%;background:rgba(5,6,10,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;letter-spacing:3px;font-size:17px;background:linear-gradient(90deg,var(--saffron),var(--gold),#fff);-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav a.l{color:var(--muted);font-size:14px;transition:color .3s;position:relative}
+nav a.l:hover{color:var(--gold)}
+nav a.l::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:width .3s}
+nav a.l:hover::after{width:100%}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;font-weight:600;font-size:14px;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 26px rgba(245,185,66,.45);background:rgba(245,185,66,.12)}
+.btn.solid{background:linear-gradient(90deg,var(--saffron),var(--gold));color:#111;border:none}
+.btn.red{border-color:var(--red);color:var(--red)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.btn.ghost{border-color:var(--line);color:var(--text)}
+.btn.admin{border-color:var(--blue);color:#93c5fd}
+.btn.admin:hover{box-shadow:0 0 26px rgba(59,130,246,.45);background:rgba(59,130,246,.12)}
+.btn.discord{border-color:#5865F2;color:#a5b4fc}
+.btn.discord:hover{box-shadow:0 0 26px rgba(88,101,242,.5);background:rgba(88,101,242,.14)}
+
+/* ============ FORMS ============ */
+input,select,textarea{width:100%;padding:11px 14px;margin:6px 0 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;outline:none;transition:border .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.15)}
+input[type=checkbox]{width:auto;margin:0}
+input[type=date]{color-scheme:dark;cursor:pointer}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(1) saturate(4) hue-rotate(5deg);cursor:pointer;opacity:.9}
+label{font-size:13px;color:var(--muted)}
+
+/* ============ SECTIONS ============ */
+section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:120px 5% 80px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+.hero-top{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hero-logo{width:min(340px,70vw);border-radius:22px;animation:float 6s ease-in-out infinite,logoIn 1.2s both;box-shadow:0 30px 80px rgba(245,185,66,.25)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px;text-transform:uppercase;margin-bottom:14px;animation:fadeUp 1s both}
+.hero h1{font-size:clamp(44px,8vw,92px);line-height:1;animation:fadeUp 1.2s .15s both}
+.hero h1 span{background:linear-gradient(90deg,var(--saffron),var(--gold));-webkit-background-clip:text;color:transparent}
+.tag{margin:22px 0 34px;font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:620px;animation:fadeUp 1.2s .3s both}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 1.2s .45s both}
+.reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.sec-title{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.sec-sub{color:var(--muted);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;overflow:hidden;display:block}
+.card:hover{transform:translateY(-8px);border-color:rgba(245,185,66,.5);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.card h3{margin-bottom:8px;color:var(--gold)}
+.card .muted{color:var(--muted);font-size:14px}
+.card.discord-card:hover{border-color:rgba(88,101,242,.6);box-shadow:0 20px 50px rgba(88,101,242,.2)}
+.card.discord-card h3{color:#a5b4fc}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(245,185,66,.12);color:var(--gold);border:1px solid rgba(245,185,66,.35)}
+.pill.ok{background:rgba(34,197,94,.12);color:var(--green);border-color:rgba(34,197,94,.35)}
+.pill.no{background:rgba(239,68,68,.12);color:var(--red);border-color:rgba(239,68,68,.35)}
+.live{animation:pulse 2s infinite}
+footer{position:relative;z-index:1;text-align:center;padding:40px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer b{color:var(--gold);font-weight:600}
+
+/* ============ OVERLAYS ============ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.on{display:flex;animation:fadeUp .4s both}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{margin-bottom:6px;color:var(--gold)}
+#app{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}
+#app.on{display:block;animation:fadeUp .5s both}
+.appbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(5,6,10,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);z-index:5;flex-wrap:wrap;gap:10px}
+.app-body{padding:30px 5% 80px;max-width:1200px;margin:0 auto}
+.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:14px;transition:all .25s;font-family:inherit}
+.tab.on,.tab:hover{color:#111;background:linear-gradient(90deg,var(--saffron),var(--gold));border-color:transparent}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.loa-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.loa-info{flex:1;min-width:220px}
+.loa-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-left:auto}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--gold);font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--panel2);border:1px solid var(--gold);padding:12px 22px;border-radius:12px;z-index:200;transition:transform .4s;color:var(--text);max-width:90%}
+.toast.on{transform:translate(-50%,0)}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.qa{margin-bottom:10px}
+.qa b{color:var(--text);font-weight:600;font-size:14px}
+.qa p{color:var(--muted);font-size:14px;margin-top:3px}
+@media(max-width:700px){nav a.l{display:none}.hero-top{justify-content:center;text-align:center}.loa-side{align-items:flex-start;margin-left:0}.date-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="ld-img"></div>
+  <div class="ld-scan"></div>
+  <div class="ld-shade"></div>
+  <div class="ld-glow"></div>
+  <div class="ld-content">
+    <div class="bar"><i></i></div>
+    <div class="pw">Powered by <b>State of Bharat</b></div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<div id="glow"></div>
+
+<header>
+  <div class="logo">STUDIO OF BHARAT</div>
+  <nav>
+    <a class="l" href="#home">Home</a>
+    <a class="l" href="#about">About</a>
+    <a class="l" href="#departments">Departments</a>
+    <a class="l" href="#vacancies">Vacancies</a>
+    <a class="l" href="#team">Team</a>
+    <a class="l" href="#games">Games</a>
+    <a class="l" href="#community">Community</a>
+    <button class="btn sm ghost" onclick="openGate('staff')">Staff Portal</button>
+    <button class="btn sm admin" onclick="openGate('admin')">Admin Portal</button>
+    <a class="btn sm discord" href="https://discord.gg/HP3NkUrTBp" target="_blank" rel="noopener">Join Discord</a>
+    <button class="btn sm solid" id="btnAuth" onclick="onAuthBtn()">Log in</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-top">
+    <img class="hero-logo" src="studio-of-bharat-banner.png" alt="Studio of Bharat" onerror="this.style.display='none'">
+    <div>
+      <div class="eyebrow">Indian Rail Gaming</div>
+      <h1>STUDIO OF <span>BHARAT</span></h1>
+      <p class="tag" id="tagline"></p>
+      <div class="row">
+        <button class="btn solid" onclick="onAuthBtn(true)">Join the Studio</button>
+        <a class="btn discord" href="https://discord.gg/HP3NkUrTBp" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="eyebrow">Who we are</div>
+  <h2 class="sec-title">About Us</h2>
+  <p class="sec-sub">A team of builders, artists, and storytellers creating immersive Roblox experiences rooted in India's railway culture.</p>
+  <div class="grid">
+    <div class="card"><h3>Our Mission</h3><p class="muted">Make the most authentic railway simulations on Roblox, from signals to station announcements.</p></div>
+    <div class="card"><h3>Our Craft</h3><p class="muted">Scripting, 3D modeling, sound design, and level building, all done in-house.</p></div>
+    <div class="card"><h3>Our Values</h3><p class="muted">Accuracy, teamwork, and respect for the people who build with us.</p></div>
+  </div>
+</section>
+
+<section id="departments" class="reveal">
+  <div class="eyebrow">Structure</div>
+  <h2 class="sec-title">Departments</h2>
+  <p class="sec-sub">Every project flows through these teams.</p>
+  <div class="grid">
+    <div class="card"><h3>Engineering</h3><p class="muted">Luau scripting, systems, signaling, and performance.</p></div>
+    <div class="card"><h3>Art &amp; Modeling</h3><p class="muted">Blender models, textures, and rolling stock.</p></div>
+    <div class="card"><h3>Design</h3><p class="muted">UI/UX, GUIs, and the look of every game and website.</p></div>
+    <div class="card"><h3>Audio</h3><p class="muted">Announcements, horns, ambience, and sound mixing.</p></div>
+    <div class="card"><h3>Community</h3><p class="muted">Events, support, moderation, and player feedback.</p></div>
+  </div>
+</section>
+
+<section id="vacancies" class="reveal">
+  <div class="eyebrow">Careers</div>
+  <h2 class="sec-title">Open Vacancies</h2>
+  <p class="sec-sub">Log in, verify your account, then apply from your Members Dashboard.</p>
+  <div class="grid" id="vacGrid"></div>
+</section>
+
+<section id="team" class="reveal">
+  <div class="eyebrow">People</div>
+  <h2 class="sec-title">Meet the Team</h2>
+  <p class="sec-sub">Replace these placeholders with your real team.</p>
+  <div class="grid">
+    <div class="card"><h3>Founder</h3><p class="muted">Creative Director</p></div>
+    <div class="card"><h3>Lead Dev</h3><p class="muted">Engineering Lead</p></div>
+    <div class="card"><h3>Art Lead</h3><p class="muted">Modeling &amp; Textures</p></div>
+  </div>
+</section>
+
+<section id="games" class="reveal">
+  <div class="eyebrow">Pipeline</div>
+  <h2 class="sec-title">Upcoming Games</h2>
+  <p class="sec-sub">Our next game reveal is coming soon.</p>
+  <div class="grid">
+    <div class="card"><span class="pill live">Coming Soon</span><h3 style="margin-top:12px">Stay Tuned</h3><p class="muted">New game announcements will appear here.</p></div>
+  </div>
+</section>
+
+<section id="community" class="reveal">
+  <div class="eyebrow">Join us</div>
+  <h2 class="sec-title">Community</h2>
+  <p class="sec-sub">Chat with the team, get updates, and meet other players.</p>
+  <div class="grid">
+    <a class="card discord-card" href="https://discord.gg/HP3NkUrTBp" target="_blank" rel="noopener"><h3>Discord</h3><p class="muted">Join our server: discord.gg/HP3NkUrTBp</p></a>
+    <a class="card" href="#"><h3>YouTube</h3><p class="muted">Devlogs, trailers, and behind the scenes.</p></a>
+    <a class="card" href="#"><h3>Roblox Group</h3><p class="muted">Follow for updates and events.</p></a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Studio of Bharat. All rights reserved.<br>Powered by <b>State of Bharat</b></footer>
+
+<!-- MEMBER AUTH -->
+<div class="overlay" id="authOv" onclick="if(event.target===this)closeOv('authOv')">
+  <div class="modal">
+    <h2 id="authTitle">Join the Studio</h2>
+    <p class="muted" style="font-size:14px;margin-bottom:12px">Sign up with email or Discord, then link Discord and verify Roblox.</p>
+    <div class="row-flex" style="margin-bottom:12px">
+      <button class="tab on" id="mSign" onclick="setAuthMode('signup')">Sign up</button>
+      <button class="tab" id="mLog" onclick="setAuthMode('login')">Log in</button>
+    </div>
+    <label>Email</label><input id="aEmail" type="email" placeholder="you@example.com">
+    <label>Password (6+ characters)</label><input id="aPass" type="password" placeholder="••••••">
+    <button class="btn solid" style="width:100%;margin-bottom:12px" onclick="doAuth('email')">Continue with Email</button>
+    <div class="muted" style="text-align:center;font-size:13px;margin:6px 0">— or —</div>
+    <label>Discord username</label><input id="aDiscord" placeholder="yourname">
+    <button class="btn" style="width:100%" onclick="doAuth('discord')">Continue with Discord</button>
+    <p class="muted" style="font-size:12px;margin-top:14px">Demo mode: real Discord login needs a backend.</p>
+  </div>
+</div>
+
+<!-- PORTAL PASSWORD GATE -->
+<div class="overlay" id="gateOv" onclick="if(event.target===this)closeOv('gateOv')">
+  <div class="modal">
+    <h2 id="gateTitle">Portal</h2>
+    <p class="muted" style="font-size:14px;margin-bottom:12px" id="gateSub">Enter the password.</p>
+    <label>Password</label>
+    <input id="gatePass" type="password" onkeydown="if(event.key==='Enter')checkGate()">
+    <button class="btn solid" style="width:100%" onclick="checkGate()">Unlock</button>
+  </div>
+</div>
+
+<!-- DASHBOARD SHELL -->
+<div id="app">
+  <div class="appbar">
+    <div class="logo" id="appTitle">Dashboard</div>
+    <div class="row-flex" id="appNav"></div>
+  </div>
+  <div class="app-body" id="appBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONFIG ============ */
+const CFG = {
+  STAFF_PASS: "STAFFPORTELAMISSION",
+  ADMIN_PASS: "State-of-Bharat-2026INDIAGOAT"
+};
+
+/* ============ DATABASE (browser storage) ============ */
+const KEY = "sob_final_v3";
+const DEFAULTS = () => ({
+  users: [], session: null, apps: [], loa: [], reports: [], attendance: [], staff: [],
+  questions: [
+    {id: 1, text: "Why do you want to join Studio of Bharat?", req: true},
+    {id: 2, text: "Which department interests you most?", req: true},
+    {id: 3, text: "Describe your relevant experience or skills.", req: true},
+    {id: 4, text: "Share a portfolio or sample link (optional).", req: false}
+  ],
+  vacancies: [
+    {id: 1, title: "Roblox Scripter", dept: "Engineering", desc: "Luau, systems design, clean code.", open: true},
+    {id: 2, title: "3D Modeler", dept: "Art & Modeling", desc: "Blender, props and rolling stock.", open: true}
+  ],
+  announcements: [{id: 1, title: "Studio of Bharat is live", body: "Welcome to the new members portal.", date: new Date().toDateString()}],
+  content: {tagline: "Crafting the future of Indian rail gaming."}
+});
+let db = JSON.parse(localStorage.getItem(KEY) || "null") || DEFAULTS();
+(function migrate(){
+  const d = DEFAULTS();
+  for (const k in d) if (db[k] === undefined) db[k] = d[k];
+  // Older records get a username key so they match the staff login
+  [db.attendance, db.loa, db.reports].forEach(arr => arr.forEach(r => {
+    if (!r.key) r.key = staffKey(r.name);
+  }));
+})();
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const me = () => db.users.find(u => u.id === db.session);
+const fullyVerified = u => u && u.discord && u.verified;
+
+/* Username key: case-insensitive, spaces trimmed, so "Rahul" and " rahul " match */
+function staffKey(n){ return String(n || "").trim().toLowerCase(); }
+function currentStaffName(){ return sessionStorage.getItem("staffName") || ""; }
+function currentStaffKey(){ return staffKey(currentStaffName()); }
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2800)}
+function closeOv(id){$("#"+id).classList.remove("on")}
+function openOv(id){$("#"+id).classList.add("on")}
+
+/* ============ LOADER ============ */
+window.addEventListener("load", () => {
+  setTimeout(() => $("#loader").classList.add("hide"), 3300);
+  setTimeout(() => $("#loader").style.display = "none", 4200);
+});
+
+/* ============ BACKGROUND ============ */
+const cv = $("#fx"), cx = cv.getContext("2d");
+let W, H, pts = [];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+resize(); addEventListener("resize", resize);
+for(let i=0;i<90;i++) pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25});
+(function draw(){
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle="rgba(245,185,66,.55)";cx.fill();});
+  requestAnimationFrame(draw);
+})();
+addEventListener("mousemove", e => {const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+const io = new IntersectionObserver(es => es.forEach(e => {if(e.isIntersecting) e.target.classList.add("show")}), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ============ PUBLIC CONTENT ============ */
+function renderPublic(){
+  $("#tagline").textContent = db.content.tagline;
+  $("#vacGrid").innerHTML = db.vacancies.map(v => `
+    <div class="card"><span class="pill ${v.open?"ok":"no"}">${v.open?"Open":"Closed"}</span>
+    <span class="pill">${esc(v.dept)}</span>
+    <h3 style="margin-top:12px">${esc(v.title)}</h3>
+    <p class="muted">${esc(v.desc)}</p></div>`).join("") || `<div class="empty">No vacancies right now.</div>`;
+  $("#btnAuth").textContent = me() ? "Dashboard" : "Log in";
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("show"));
+}
+
+/* ============ MEMBER AUTH ============ */
+let authMode = "signup";
+function setAuthMode(m){
+  authMode = m;
+  $("#mSign").classList.toggle("on", m==="signup");
+  $("#mLog").classList.toggle("on", m==="login");
+  $("#authTitle").textContent = m==="signup" ? "Join the Studio" : "Welcome Back";
+}
+function openAuth(){ setAuthMode("signup"); openOv("authOv"); }
+function onAuthBtn(join){ if(me()&&!join) openApp("members"); else openAuth(); }
+function newUser(o){
+  const u = {id:uid(), email:o.email||"", pass:o.pass||"", discord:o.discord||"", robloxId:"", robloxName:"", verified:false, role:"member", joined:new Date().toLocaleDateString()};
+  db.users.push(u); return u;
+}
+function doAuth(method){
+  let u;
+  if(method==="discord"){
+    const dc = $("#aDiscord").value.trim();
+    if(!dc) return toast("Enter your Discord username");
+    u = db.users.find(x => x.discord && x.discord.toLowerCase()===dc.toLowerCase()) || newUser({discord:dc});
+  } else {
+    const email = $("#aEmail").value.trim().toLowerCase(), pass = $("#aPass").value;
+    if(!email.includes("@") || pass.length<6) return toast("Valid email and 6+ character password needed");
+    u = db.users.find(x => x.email===email);
+    if(authMode==="signup"){
+      if(u) return toast("Account exists. Please log in.");
+      u = newUser({email, pass});
+    } else {
+      if(!u || u.pass!==pass) return toast("Wrong email or password");
+    }
+  }
+  db.session = u.id; save(); closeOv("authOv"); toast("Welcome to Studio of Bharat!");
+  renderPublic(); openApp("members");
+}
+function logout(){
+  db.session=null; save(); sessionStorage.clear();
+  closeApp(); renderPublic(); toast("Logged out");
+}
+
+/* ============ PORTAL GATE ============ */
+let gateMode = "staff";
+function openGate(mode){
+  gateMode = mode;
+  $("#gatePass").value = "";
+  if(mode==="staff"){
+    $("#gateTitle").textContent = "Staff Portal";
+    $("#gateSub").textContent = "Enter the staff portal password.";
+  } else {
+    $("#gateTitle").textContent = "Admin Portal";
+    $("#gateSub").textContent = "Enter the admin password.";
+  }
+  openOv("gateOv");
+  setTimeout(()=>$("#gatePass").focus(),100);
+}
+function checkGate(){
+  const v = $("#gatePass").value.trim();
+  if(gateMode==="staff"){
+    if(v===CFG.STAFF_PASS){ sessionStorage.setItem("staffOK","1"); closeOv("gateOv"); openApp("staff"); return; }
+    return toast("Incorrect password");
+  }
+  if(v!==CFG.ADMIN_PASS) return toast("Incorrect password");
+  sessionStorage.setItem("adminOK","1"); closeOv("gateOv"); openApp("admin");
+}
+
+/* ============ APP SHELL ============ */
+let view = "members", mTab = "Updates", sTab = "Attendance", aTab = "Users";
+function openApp(v){
+  if(v==="staff" && !sessionStorage.getItem("staffOK")) return openGate("staff");
+  if(v==="admin" && !sessionStorage.getItem("adminOK")) return openGate("admin");
+  view = v;
+  $("#app").classList.add("on");
+  renderApp();
+}
+function closeApp(){ $("#app").classList.remove("on"); }
+function setTab(t){
+  if(view==="members") mTab=t; else if(view==="staff") sTab=t; else aTab=t;
+  renderApp();
+}
+function renderNav(){
+  const btns = [`<button class="btn sm ghost" onclick="openApp('members')">Members</button>`];
+  if(sessionStorage.getItem("staffOK")) btns.push(`<button class="btn sm ghost" onclick="openApp('staff')">Staff</button>`);
+  if(sessionStorage.getItem("adminOK")) btns.push(`<button class="btn sm admin" onclick="openApp('admin')">Admin</button>`);
+  btns.push(`<button class="btn sm red" onclick="closeApp()">Close</button>`);
+  $("#appNav").innerHTML = btns.join("");
+}
+function renderApp(){
+  $("#appBody").innerHTML = "";
+  renderNav();
+  if(view==="members") return renderMembers();
+  if(view==="staff") return renderStaff();
+  if(view==="admin") return renderAdmin();
+}
+
+/* ============ MEMBERS DASHBOARD ============ */
+function renderMembers(){
+  $("#appTitle").textContent = "Members Dashboard";
+  const u = me();
+  if(!u){
+    $("#appBody").innerHTML = `<div class="panel empty">Please log in to continue.<br><br><button class="btn solid" onclick="openAuth()">Log in / Sign up</button></div>`;
+    return;
+  }
+  if(!fullyVerified(u)) return renderSetup(u);
+  const tabs = ["Updates","Vacancies","My Applications"];
+  let body = "";
+  if(mTab==="Updates") body = db.announcements.map(a=>`<div class="panel"><span class="pill">${esc(a.date)}</span><h3 style="margin:10px 0 6px;color:var(--gold)">${esc(a.title)}</h3><p class="muted">${esc(a.body)}</p></div>`).join("") || `<div class="empty">No updates yet.</div>`;
+  if(mTab==="Vacancies") body = db.vacancies.map(v=>{
+    const applied = db.apps.some(a=>a.userId===u.id && a.vacId===v.id);
+    if(!v.open) return `<div class="panel"><span class="pill no">Closed</span><h3 style="margin:10px 0 6px;color:var(--gold)">${esc(v.title)}</h3><p class="muted">Applications for this role are closed right now.</p></div>`;
+    if(applied) return `<div class="panel"><span class="pill ok">Applied</span><h3 style="margin:10px 0 6px;color:var(--gold)">${esc(v.title)}</h3><p class="muted">Your application is in. Check My Applications for updates.</p></div>`;
+    return `<div class="panel"><span class="pill ok">Open</span>
+      <h3 style="margin:10px 0 6px;color:var(--gold)">${esc(v.title)}</h3>
+      <p class="muted" style="margin-bottom:14px">${esc(v.dept)} · ${esc(v.desc)}</p>
+      ${db.questions.map(q=>`<label>${esc(q.text)}${q.req?" *":""}</label><textarea id="q_${v.id}_${q.id}" rows="2"></textarea>`).join("")}
+      <button class="btn solid sm" onclick="applyJob(${v.id})">Submit Application</button></div>`;
+  }).join("") || `<div class="empty">No vacancies right now.</div>`;
+  if(mTab==="My Applications") body = db.apps.filter(a=>a.userId===u.id).map(a=>`
+    <div class="panel"><h3 style="color:var(--gold)">${esc(a.title)}</h3>
+    <span class="pill">${esc(a.status)}</span>
+    <div style="margin-top:12px">${(a.answers||[]).map(x=>`<div class="qa"><b>${esc(x.q)}</b><p>${esc(x.a||"—")}</p></div>`).join("")}</div></div>`).join("") || `<div class="empty">You haven't applied yet.</div>`;
+  $("#appBody").innerHTML = profileCard(u) + `<div class="tabs">${tabs.map(t=>`<button class="tab ${t===mTab?"on":""}" onclick="setTab('${t}')">${t}</button>`).join("")}</div>` + body;
+}
+function profileCard(u){
+  return `<div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <div><h3 style="color:var(--gold)">${esc(u.robloxName||u.discord||u.email)}</h3>
+    <div class="muted" style="font-size:14px">Discord: ${esc(u.discord||"not linked")} · Roblox ID: ${esc(u.robloxId||"not verified")}</div></div>
+    <button class="btn sm red" style="margin-left:auto" onclick="logout()">Log out</button></div>`;
+}
+function renderSetup(u){
+  $("#appBody").innerHTML = `
+    <div class="panel"><h3 style="color:var(--gold)">Finish setup to unlock the studio</h3>
+    <p class="muted" style="margin-bottom:14px">Link Discord and verify Roblox before accessing updates and vacancies.</p>
+    <div class="grid">
+      <div class="card"><h3>1. Link Discord</h3>
+        <span class="pill ${u.discord?"ok":"no"}">${u.discord?"Linked: "+esc(u.discord):"Not linked"}</span>
+        ${u.discord?"":`<label style="margin-top:12px;display:block">Discord username</label><input id="dcIn" placeholder="yourname"><button class="btn solid sm" onclick="linkDiscord()">Link Discord</button>`}
+      </div>
+      <div class="card"><h3>2. Verify Roblox</h3>
+        <span class="pill ${u.verified?"ok":"no"}">${u.verified?"Verified":"Not verified"}</span>
+        ${u.verified?"":`<label style="margin-top:12px;display:block">Roblox User ID (numbers)</label><input id="rbxId" placeholder="e.g. 1234567890">
+        <label>Roblox username</label><input id="rbxName" placeholder="YourRobloxName">
+        <button class="btn solid sm" onclick="verifyRoblox()">Verify Roblox</button>`}
+      </div>
+    </div></div>`;
+}
+function linkDiscord(){
+  const v=$("#dcIn").value.trim(); if(!v) return toast("Enter your Discord username");
+  me().discord=v; save(); toast("Discord linked"); renderApp();
+}
+function verifyRoblox(){
+  const id=$("#rbxId").value.trim();
+  if(!/^\d+$/.test(id)) return toast("Enter a numeric Roblox User ID");
+  const u=me();
+  u.robloxId=id; u.robloxName=$("#rbxName").value.trim()||"Roblox User";
+  u.verified=true; save(); toast("Roblox verified!"); renderPublic(); renderApp();
+}
+function applyJob(vid){
+  const v=db.vacancies.find(x=>x.id===vid), u=me();
+  if(!v||!v.open) return toast("Applications for this role are closed");
+  if(db.apps.some(a=>a.userId===u.id && a.vacId===vid)) return toast("You already applied for this role");
+  const answers=[];
+  for(const q of db.questions){
+    const a=(document.getElementById(`q_${vid}_${q.id}`)?.value||"").trim();
+    if(q.req && a.length<3) return toast("Please answer: "+q.text);
+    answers.push({q:q.text, a});
+  }
+  db.apps.push({id:uid(), userId:u.id, vacId:vid, title:v.title, answers, status:"Pending", date:new Date().toLocaleDateString()});
+  save(); toast("Application submitted!"); mTab="My Applications"; renderApp();
+}
+
+/* ============ STAFF DASHBOARD ============ */
+function renderStaff(){
+  $("#appTitle").textContent = "Staff Dashboard";
+  const name = currentStaffName();
+  if(!name){
+    $("#appBody").innerHTML = `<div class="panel" style="max-width:480px;margin:30px auto">
+      <h3 style="color:var(--gold)">Staff sign in</h3>
+      <p class="muted" style="margin-bottom:12px">Enter your username. If you have signed in before, your attendance, LOA and reports will load automatically.</p>
+      <label>Username</label><input id="staffNameIn" placeholder="e.g. rahul.sharma" onkeydown="if(event.key==='Enter')saveStaffName()">
+      <button class="btn solid" style="width:100%" onclick="saveStaffName()">Continue</button></div>`;
+    return;
+  }
+  const key = staffKey(name);
+  const mine = db.attendance.filter(a=>a.key===key);
+  const myLoa = db.loa.filter(l=>l.key===key);
+  const myReports = db.reports.filter(r=>r.key===key);
+  const open = mine.length && !mine[mine.length-1].out;
+  const tabs=["Attendance","LOA Request","Staff Report"];
+  if(!tabs.includes(sTab)) sTab="Attendance";
+
+  let body="";
+  if(sTab==="Attendance") body = `
+    <div class="panel"><h3 style="color:var(--gold)">Attendance</h3>
+    <p class="muted" style="margin-bottom:14px">Status: <span class="pill ${open?"ok live":""}">${open?"Clocked in":"Clocked out"}</span></p>
+    <button class="btn solid" onclick="${open?"clockOut()":"clockIn()"}">${open?"Mark Clock Out":"Mark Clock In"}</button></div>
+    <div class="panel"><table><tr><th>Date</th><th>In</th><th>Out</th></tr>
+    ${mine.slice().reverse().map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.in)}</td><td>${esc(a.out||"—")}</td></tr>`).join("")||`<tr><td colspan="3" class="empty">No records yet.</td></tr>`}</table></div>`;
+  if(sTab==="LOA Request") body = `
+    <div class="panel"><h3 style="color:var(--gold)">Leave of Absence Request</h3>
+    <div class="date-row">
+      <div><label>From</label><input type="date" id="loaFrom"></div>
+      <div><label>To</label><input type="date" id="loaTo"></div>
+    </div>
+    <label>Reason</label><textarea id="loaReason" rows="3"></textarea>
+    <button class="btn solid sm" onclick="submitLOA()">Submit LOA</button></div>
+    <div class="panel"><table><tr><th>Period</th><th>Reason</th><th>Status</th></tr>
+    ${myLoa.slice().reverse().map(l=>`<tr><td>${esc(l.from)} → ${esc(l.to)}</td><td>${esc(l.reason)}</td><td><span class="pill ${l.status==="Approved"?"ok":l.status==="Rejected"?"no":""}">${esc(l.status)}</span></td></tr>`).join("")||`<tr><td colspan="3" class="empty">No LOA requests.</td></tr>`}</table></div>`;
+  if(sTab==="Staff Report") body = `
+    <div class="panel"><h3 style="color:var(--gold)">Submit Staff Report</h3>
+    <label>Title</label><input id="rpTitle"><label>Report</label><textarea id="rpBody" rows="5"></textarea>
+    <button class="btn solid sm" onclick="submitReport()">Submit Report</button></div>
+    <div class="panel">${myReports.slice().reverse().map(r=>`<h3 style="color:var(--gold);font-size:17px">${esc(r.title)} <span class="muted" style="font-size:13px">· ${esc(r.date)}</span></h3><p class="muted">${esc(r.body)}</p><hr style="border-color:var(--line);margin:12px 0">`).join("")||`<div class="empty">No reports submitted.</div>`}</div>`;
+
+  $("#appBody").innerHTML = `
+    <div class="panel row-flex" style="justify-content:space-between">
+      <div>
+        <span class="muted" style="font-size:13px">Signed in as</span>
+        <h3 style="color:var(--gold)">${esc(name)}</h3>
+        <span class="muted" style="font-size:13px">${mine.length} attendance · ${myLoa.length} LOA · ${myReports.length} reports on record</span>
+      </div>
+      <button class="btn sm red" onclick="switchStaff()">Switch user</button>
+    </div>
+    <div class="tabs">${tabs.map(t=>`<button class="tab ${t===sTab?"on":""}" onclick="setTab('${t}')">${t}</button>`).join("")}</div>` + body;
+}
+function saveStaffName(){
+  const n=$("#staffNameIn").value.trim();
+  if(n.length<2) return toast("Enter your username (2+ characters)");
+  const key=staffKey(n);
+  const existing=db.staff.find(s=>s.key===key);
+  if(existing){
+    toast("Welcome back, "+existing.name+"! Your records are loaded.");
+    sessionStorage.setItem("staffName", existing.name);
+  } else {
+    db.staff.push({key, name:n, joined:new Date().toLocaleDateString()});
+    save();
+    toast("Welcome, "+n+"! Your records will be saved under this username.");
+    sessionStorage.setItem("staffName", n);
+  }
+  renderApp();
+}
+function switchStaff(){
+  sessionStorage.removeItem("staffName");
+  toast("Signed out of staff account");
+  renderApp();
+}
+function clockIn(){
+  const name=currentStaffName(), n=new Date();
+  db.attendance.push({key:staffKey(name), name, date:n.toLocaleDateString(), in:n.toLocaleTimeString()});
+  save(); toast("Clocked in"); renderApp();
+}
+function clockOut(){
+  const key=currentStaffKey();
+  const rec=db.attendance.filter(a=>a.key===key && !a.out).pop();
+  if(rec){ rec.out=new Date().toLocaleTimeString(); save(); toast("Clocked out"); }
+  renderApp();
+}
+function formatDate(iso){
+  if(!iso) return "";
+  const [y,m,d]=iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+function submitLOA(){
+  const from=$("#loaFrom").value, to=$("#loaTo").value, reason=$("#loaReason").value.trim();
+  if(!from||!to) return toast("Pick the from and to dates");
+  if(to<from) return toast("To date cannot be before From date");
+  if(reason.length<5) return toast("Write a reason (5+ characters)");
+  const name=currentStaffName();
+  db.loa.push({id:uid(), key:staffKey(name), name, from:formatDate(from), to:formatDate(to), reason, status:"Pending"});
+  save(); toast("LOA submitted"); renderApp();
+}
+function submitReport(){
+  const title=$("#rpTitle").value.trim(), body=$("#rpBody").value.trim();
+  if(!title||body.length<5) return toast("Add a title and report text");
+  const name=currentStaffName();
+  db.reports.push({id:uid(), key:staffKey(name), name, title, body, date:new Date().toLocaleDateString()});
+  save(); toast("Report submitted"); renderApp();
+}
+
+/* ============ ADMIN PANEL ============ */
+function renderAdmin(){
+  $("#appTitle").textContent = "Admin Panel";
+  const tabs=["Users","Applications","Questions","Vacancies","Attendance","LOA","Reports","Announcements","Site Content"];
+  if(!tabs.includes(aTab)) aTab="Users";
+  let b="";
+  if(aTab==="Users") b = `<div class="panel"><table><tr><th>Name</th><th>Discord</th><th>Roblox</th><th>Role</th></tr>
+    ${db.users.map(x=>`<tr><td>${esc(x.robloxName||x.email||x.discord)}</td><td>${esc(x.discord||"—")}</td>
+    <td><span class="pill ${x.verified?"ok":"no"}">${x.verified?"Verified":"No"}</span></td>
+    <td><select style="width:auto;margin:0" onchange="setRole('${x.id}',this.value)">
+      ${["member","staff"].map(r=>`<option ${x.role===r?"selected":""}>${r}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No users yet.</td></tr>`}</table></div>`;
+  if(aTab==="Applications") b = db.apps.map(a=>{
+    const x=db.users.find(y=>y.id===a.userId)||{};
+    return `<div class="panel">
+      <div class="row-flex" style="justify-content:space-between;margin-bottom:10px">
+        <div><h3 style="color:var(--gold)">${esc(a.title)}</h3><span class="muted">${esc(x.robloxName||x.discord||x.email||"Unknown")} · ${esc(a.date||"")}</span></div>
+        <span class="pill">${esc(a.status)}</span></div>
+      ${(a.answers||[]).map(q=>`<div class="qa"><b>${esc(q.q)}</b><p>${esc(q.a||"—")}</p></div>`).join("")}
+      <div style="margin-top:12px" class="row-flex">
+        <button class="btn sm solid" onclick="setStatus('apps','${a.id}','Approved')">Approve</button>
+        <button class="btn sm red" onclick="setStatus('apps','${a.id}','Rejected')">Reject</button></div></div>`;
+  }).join("") || `<div class="empty">No applications yet.</div>`;
+  if(aTab==="Questions") b = `
+    <div class="panel"><h3 style="color:var(--gold)">Add application question</h3>
+    <label>Question</label><input id="qNew" placeholder="e.g. What is your timezone?">
+    <div class="row-flex" style="margin-bottom:12px"><input type="checkbox" id="qReq" checked><label for="qReq">Required</label></div>
+    <button class="btn solid sm" onclick="addQuestion()">Add Question</button></div>
+    <div class="panel"><table><tr><th>#</th><th>Question</th><th>Required</th><th></th></tr>
+    ${db.questions.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.text)}</td>
+    <td><input type="checkbox" ${q.req?"checked":""} onchange="toggleQReq(${q.id},this.checked)"></td>
+    <td><button class="btn sm red" onclick="delQuestion(${q.id})">Remove</button></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No questions.</td></tr>`}</table></div>`;
+  if(aTab==="Vacancies") b = `
+    <div class="panel"><h3 style="color:var(--gold)">Add vacancy</h3>
+    <label>Title</label><input id="vT"><label>Department</label><input id="vD"><label>Description</label><input id="vX">
+    <button class="btn solid sm" onclick="addVacancy()">Publish Vacancy</button></div>
+    <div class="panel"><table><tr><th>Role</th><th>Dept</th><th>Status</th><th></th></tr>
+    ${db.vacancies.map(v=>`<tr><td>${esc(v.title)}</td><td class="muted">${esc(v.dept)}</td>
+    <td><span class="pill ${v.open?"ok":"no"}">${v.open?"Open":"Closed"}</span></td>
+    <td class="row-flex"><button class="btn sm ${v.open?"ghost":"solid"}" onclick="toggleVacancy(${v.id})">${v.open?"Close":"Open"}</button>
+    <button class="btn sm red" onclick="delVacancy(${v.id})">Remove</button></td></tr>`).join("")||`<tr><td colspan="4" class="empty">No vacancies.</td></tr>`}</table></div>`;
+  if(aTab==="Attendance") b = `<div class="panel"><table><tr><th>Staff</th><th>Date</th><th>In</th><th>Out</th></tr>
+    ${db.attendance.slice().reverse().map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.date)}</td><td>${esc(a.in)}</td><td>${esc(a.out||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No attendance records.</td></tr>`}</table></div>`;
+  if(aTab==="LOA") b = db.loa.length ? db.loa.slice().reverse().map(l=>`
+    <div class="panel loa-row">
+      <div class="loa-info">
+        <h3 style="color:var(--gold);font-size:17px">${esc(l.name)}</h3>
+        <div class="muted" style="font-size:14px">${esc(l.from)} → ${esc(l.to)}</div>
+        <p class="muted" style="margin-top:6px">${esc(l.reason)}</p>
+      </div>
+      <div class="loa-side">
+        <span class="pill ${l.status==="Approved"?"ok":l.status==="Rejected"?"no":""}">${esc(l.status)}</span>
+        <div class="row-flex">
+          <button class="btn sm solid" onclick="setStatus('loa','${l.id}','Approved')">Approve</button>
+          <button class="btn sm red" onclick="setStatus('loa','${l.id}','Rejected')">Reject</button>
+        </div>
+      </div>
+    </div>`).join("") : `<div class="empty">No LOA requests.</div>`;
+  if(aTab==="Reports") b = db.reports.map(r=>`<div class="panel"><span class="pill">${esc(r.date)}</span> <span class="muted">by ${esc(r.name)}</span><h3 style="color:var(--gold);margin:10px 0 6px">${esc(r.title)}</h3><p class="muted">${esc(r.body)}</p></div>`).join("")||`<div class="empty">No reports.</div>`;
+  if(aTab==="Announcements") b = `<div class="panel"><h3 style="color:var(--gold)">Publish announcement</h3>
+    <label>Title</label><input id="anT"><label>Message</label><textarea id="anB" rows="3"></textarea>
+    <button class="btn solid sm" onclick="publishAnn()">Publish to Members</button></div>
+    ${db.announcements.map(a=>`<div class="panel"><b>${esc(a.title)}</b> <span class="muted">${esc(a.date)}</span><p class="muted">${esc(a.body)}</p></div>`).join("")}`;
+  if(aTab==="Site Content") b = `<div class="panel"><h3 style="color:var(--gold)">Homepage tagline</h3>
+    <input id="tgl" value="${esc(db.content.tagline)}"><button class="btn solid sm" onclick="saveTagline()">Save</button></div>`;
+  $("#appBody").innerHTML = `<div class="tabs">${tabs.map(t=>`<button class="tab ${t===aTab?"on":""}" onclick="setTab('${t}')">${t}</button>`).join("")}</div>` + b;
+}
+function setRole(id,role){ const x=db.users.find(u=>u.id===id); if(x){x.role=role;save();toast("Role updated to "+role);} }
+function setStatus(list,id,status){
+  const arr = list==="apps"?db.apps:db.loa; const it=arr.find(x=>x.id===id);
+  if(it){it.status=status;save();toast(status);renderApp();}
+}
+function addQuestion(){
+  const t=$("#qNew").value.trim(); if(!t) return toast("Type the question first");
+  const id = Math.max(0,...db.questions.map(q=>q.id))+1;
+  db.questions.push({id, text:t, req:$("#qReq").checked}); save(); toast("Question added"); renderApp();
+}
+function delQuestion(id){ db.questions=db.questions.filter(q=>q.id!==id); save(); toast("Question removed"); renderApp(); }
+function toggleQReq(id,val){ const q=db.questions.find(x=>x.id===id); if(q){q.req=val;save();} }
+function addVacancy(){
+  const t=$("#vT").value.trim(), d=$("#vD").value.trim(), x=$("#vX").value.trim();
+  if(!t) return toast("Title required");
+  db.vacancies.push({id:Date.now(),title:t,dept:d||"General",desc:x||"",open:true}); save(); renderPublic(); toast("Vacancy published"); renderApp();
+}
+function toggleVacancy(id){
+  const v=db.vacancies.find(x=>x.id===id); if(!v) return;
+  v.open=!v.open; save(); renderPublic(); toast(v.open?"Applications opened":"Applications closed"); renderApp();
+}
+function delVacancy(id){ db.vacancies=db.vacancies.filter(v=>v.id!==id); save(); renderPublic(); renderApp(); }
+function publishAnn(){
+  const t=$("#anT").value.trim(), b=$("#anB").value.trim();
+  if(!t) return toast("Title required");
+  db.announcements.unshift({id:uid(),title:t,body:b,date:new Date().toDateString()}); save(); toast("Announcement published"); renderApp();
+}
+function saveTagline(){ db.content.tagline=$("#tgl").value.trim()||db.content.tagline; save(); renderPublic(); toast("Saved"); }
+
+/* ============ INIT ============ */
+$("#yr").textContent = new Date().getFullYear();
+renderPublic();
+</script>
+</body>
+</html>
